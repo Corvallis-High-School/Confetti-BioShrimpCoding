@@ -35,7 +35,7 @@ public class MySketch extends ProcessingSketch {
     // TODO: Once Confetti knows its own x, y, and color, use its getters here.
     public void drawConfetti(Confetti c) {
         noStroke();
-        fill(255);
+        fill(c.getRED(), c.getGREEN(), c.getBLUE());
         rect(400, 80, c.getSize(), c.getSize());
     } // end drawConfetti method
 
