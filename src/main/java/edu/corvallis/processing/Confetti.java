@@ -3,14 +3,16 @@ package edu.corvallis.processing;
 public class Confetti {
     // Instance variable: every Confetti object gets its own size
     private int size;
-    private int speed;
-    private int x;
+    private double speed;
+    private double x;
+    private double originalX;
     private int y;
     private int RED;
     private int BLUE;
     private int GREEN; 
     private int rotation;
-    private int drift;
+    private double driftDir = -0.75;
+    private double driftTime = 0; 
     
     // TODO: What else does a piece of confetti need to know about itself?
     // Ideas: x, y, speed, color (r, g, b), rotation, drift
@@ -21,8 +23,10 @@ public class Confetti {
     // No parameters: the piece picks its own random size (3 to 15)
     public Confetti() {
         size = (int)(Math.random()*13+3);
-        speed = (int)(Math.random()*13)+3;
+        speed = 1;
         x = (int)(Math.random()*800)+1;
+        originalX = x;
+        driftTime = Math.random() * 300;  
         y = (int)(Math.random()*600)+1;
         RED = (int)(Math.random()*255)+1;
         BLUE = (int)(Math.random()*255)+1;
@@ -32,6 +36,14 @@ public class Confetti {
     // Overloaded constructor: the caller chooses the size
     public Confetti(int s) {
         size = s;
+        speed = 1;
+        x = (int)(Math.random()*800)+1;
+        originalX = x;
+        driftTime = Math.random() * 300;  
+        y = (int)(Math.random()*600)+1;
+        RED = (int)(Math.random()*255)+1;
+        BLUE = (int)(Math.random()*255)+1;
+        GREEN = (int)(Math.random()*255)+1;
     }
 
     // Getter: lets other classes READ the size
@@ -44,7 +56,7 @@ public class Confetti {
         size = s;
     }
     // TODO: Add a fall() method that moves this piece down the screen
-
+  
     public int getRED() {
         return RED;
     }
@@ -61,19 +73,20 @@ public class Confetti {
         this.y = y;
     }
 
-    public void setX(int x) {
+    public void setX(double x) {
         this.x = x;
+        this.originalX = x;
     }
 
-    public void setSpeed(int speed) {
+    public void setSpeed(double speed) {
         this.speed = speed;
     }
 
-    public int getSpeed() {
+    public double getSpeed() {
         return speed;
     }
 
-    public int getX() {
+    public double getX() {
         return x;
     }
 
@@ -85,25 +98,34 @@ public class Confetti {
         this.rotation = rotation;
     }
 
-    public void setDrift(int drift) {
-        this.drift = drift;
+    public void setDriftDir(double driftDir) {
+        this.driftDir = driftDir;
     }
 
     public int getRotation() {
         return rotation;
     }
 
-    public int getDrift() {
-        return drift;
+    public double getDriftDir() {
+        return driftDir;
     }
     public void setRandomX(){
         this.x =(int)(Math.random()*800)+1;
+        this.originalX = this.x;
     }
 
-    public void fall(){
-        x-=0.5;
-        if(x>800){
-            
+   public void fall() {
+        y += speed;
+        if (y > 600) {
+            y = 0;
         }
     }
-} // end Confetti class
+    public void drift() {
+        driftTime++;  
+
+        double angle = (2 * Math.PI * driftTime) / 300;
+
+        x = originalX + 5 * Math.sin(angle);
+    }
+}
+

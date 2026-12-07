@@ -1,11 +1,13 @@
 package edu.corvallis.processing;
 
+import java.util.ArrayList;
+
 public class MySketch extends ProcessingSketch {
 
     // One Confetti object
-    Confetti piece;
-
-    @Override
+    ArrayList<Confetti> pieces = new ArrayList<Confetti>();
+   
+@Override
     public void settings() {
         size(800, 600);
     }
@@ -14,7 +16,9 @@ public class MySketch extends ProcessingSketch {
     public void setup() {
         textAlign(CENTER, CENTER);
 
-        piece = new Confetti();
+        for (int i = 0; i < 80; i++) {
+            pieces.add(new Confetti());
+        }
     }
 
     @Override
@@ -25,8 +29,12 @@ public class MySketch extends ProcessingSketch {
         drawSideBuildings();
         drawBillboards();
         drawCenterBuilding();
+        for (Confetti piece : pieces) {
+            piece.fall();
+            piece.drift();
+            drawConfetti(piece);
+        }
 
-        drawConfetti(piece);
     }
 
     //Custom Functions 
@@ -34,16 +42,19 @@ public class MySketch extends ProcessingSketch {
     // For now, every piece sits at the same spot and is white.
     // TODO: Once Confetti knows its own x, y, and color, use its getters here.
     public void drawConfetti(Confetti c) {
+        
         noStroke();
         fill(c.getRED(), c.getGREEN(), c.getBLUE());
-        rect(400, 80, c.getSize(), c.getSize());
+        rect((float)c.getX(), c.getY(), c.getSize(), c.getSize());
     } // end drawConfetti method
 
     // Click to give the piece a new random size (uses the setter)
     public void mousePressed() {
-        int s = (int)(Math.random()*13+3);
-        piece.setSize(s);
-    } // end mousePressed method
+        Confetti c = new Confetti();
+        c.setX(mouseX);
+        pieces.add(c);
+
+    }
 
 
 
