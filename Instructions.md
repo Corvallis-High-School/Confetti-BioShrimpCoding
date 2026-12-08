@@ -34,11 +34,12 @@ Run it. Your piece should fall and loop.
 ### Make it rain
 
 One piece is not a party. Create at least 100 pieces of confetti and draw them all.
-Make it fun
-Add more characteristics to make your confetti look realistic:
+Make it fun by adding these characteristics to make your confetti look realistic:
 
 - Color: festive reds, golds, pinks, whites, silvers
 - Depth: bigger pieces (closer to you) fall faster
 - Drift: a little side-to-side movement as it falls
 - Burst: new confetti appears where you click
-- One giant piece: use the Confetti(int s) constructor to add a piece much bigger than the rest
+- Instead of restarting the confetti when it reaches the bottom:
+   - have them accumulate until the last one reaches the bottom
+   - then ask the user if they want to restart 
