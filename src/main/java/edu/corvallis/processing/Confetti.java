@@ -45,6 +45,18 @@ public class Confetti {
         BLUE = (int)(Math.random()*255)+1;
         GREEN = (int)(Math.random()*255)+1;
     }
+    public Confetti(double x, int s, int y) {
+        size = s;
+        speed = 1;
+        this.x = x;
+        originalX = x;
+        driftTime = Math.random() * 300;  
+        this.y = y;
+        RED = (int)(Math.random()*255)+1;
+        BLUE = (int)(Math.random()*255)+1;
+        GREEN = (int)(Math.random()*255)+1;
+    }
+
 
     // Getter: lets other classes READ the size
     public int getSize() {
@@ -117,7 +129,7 @@ public class Confetti {
    public void fall() {
         y += speed;
         if (y > 600) {
-            y = 0;
+            y=600-20;
         }
     }
     public void drift() {

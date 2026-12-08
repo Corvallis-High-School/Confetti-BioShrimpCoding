@@ -6,6 +6,7 @@ public class MySketch extends ProcessingSketch {
 
     // One Confetti object
     ArrayList<Confetti> pieces = new ArrayList<Confetti>();
+    int frame= 0;
    
 @Override
     public void settings() {
@@ -16,9 +17,7 @@ public class MySketch extends ProcessingSketch {
     public void setup() {
         textAlign(CENTER, CENTER);
 
-        for (int i = 0; i < 80; i++) {
-            pieces.add(new Confetti());
-        }
+        makeconfettiArray(80);
     }
 
     @Override
@@ -34,13 +33,14 @@ public class MySketch extends ProcessingSketch {
             piece.drift();
             drawConfetti(piece);
         }
+        System.out.println(frame);
+        frame++;
 
     }
 
     //Custom Functions 
     // Draws one piece of confetti.
     // For now, every piece sits at the same spot and is white.
-    // TODO: Once Confetti knows its own x, y, and color, use its getters here.
     public void drawConfetti(Confetti c) {
         
         noStroke();
@@ -50,12 +50,54 @@ public class MySketch extends ProcessingSketch {
 
     // Click to give the piece a new random size (uses the setter)
     public void mousePressed() {
-        Confetti c = new Confetti();
-        c.setX(mouseX);
+        Confetti c = new Confetti(mouseX, (int)(Math.random()*13+3), mouseY);
         pieces.add(c);
 
     }
+    public void keyPressed() {
+        if (key == 'e' || key == 'E') {
+            System.exit(0);
+        }
+        else if (key == 'r' || key == 'R') {
+            pieces.clear();
+            makeconfettiArray(80);
+        }
+    }
 
+    public void makeconfettiArray(int numPieces) {
+        pieces.clear();
+        for (int i = 0; i < numPieces; i++) {
+            pieces.add(new Confetti());
+        }
+    }
+    // Distance between two pieces (centers)
+public double distanceBetween(Confetti a, Confetti b) {
+    double dx = a.getX() - b.getX();
+    double dy = a.getY() - b.getY();
+    return Math.sqrt(dx * dx + dy * dy);
+}
+
+//dont worry about this function is was a funny function that was added for entertainment
+
+// public void compareAllPieces() {
+//     for (int i = 0; i < pieces.size(); i++) {
+//         for (int j = i + 1; j < pieces.size(); j++) {
+//             Confetti a = pieces.get(i);
+//             Confetti b = pieces.get(j);
+//             boolean overlap =
+//                 a.getX() < b.getX() + b.getSize() &&
+//                 a.getX() + a.getSize() > b.getX() &&
+//                 a.getY() < b.getY() + b.getSize() &&
+//                 a.getY() + a.getSize() > b.getY();
+
+//             if (overlap){
+//                 System.exit(0);
+
+//             }
+
+//         }
+//     }
+// }
 
 
     // SETTING THE SCENE:
